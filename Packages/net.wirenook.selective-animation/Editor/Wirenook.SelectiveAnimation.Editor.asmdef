@@ -1,0 +1,21 @@
+{
+    "name": "Wirenook.SelectiveAnimation.Editor",
+    "rootNamespace": "Wirenook.SelectiveAnimation.Editor",
+    "references": [
+        "Wirenook.SelectiveAnimation.Runtime",
+        "Wirenook.Assets.Runtime",
+        "Wirenook.Assets.Editor",
+        "nadena.dev.modular-avatar.core"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
