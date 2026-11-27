@@ -140,7 +140,8 @@ namespace Wirenook.SelectiveAnimation.Editor
         /// <summary>
         /// What a raycast set to "Hit Worlds" collides with, by VRChat's
         /// documentation: Default, Environment and the layers left to world
-        /// authors (22 to 31).
+        /// authors (22 to 31). SDK 3.10.6 builds the same mask for itself
+        /// when the component wakes.
         /// </summary>
         public const int WorldLayers = (1 << 0) | (1 << 11) | unchecked((int)0xFFC00000);
 

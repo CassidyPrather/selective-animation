@@ -50,6 +50,7 @@ namespace Wirenook.SelectiveAnimation.Editor
             CircleWiring(SelectiveAnimationBuild.CirclePrefab, SelectiveAnimationBuild.SampleCircle, problems);
             CircleWiring(SelectiveAnimationBuild.ProbePrefab, SelectiveAnimationBuild.ProbeCircle, problems);
 
+            Aims(problems);
             Latch(problems, text);
             Live(problems);
             Reticle(problems);
@@ -147,6 +148,35 @@ namespace Wirenook.SelectiveAnimation.Editor
             text.AppendLine(label + rays.Length + " raycast(s), " + prefab.GetComponentsInChildren<VRCConstraintBase>(true).Length +
                             " constraint(s), " + prefab.GetComponentsInChildren<VRCContactReceiver>(true).Count(contact => !contact.localOnly) +
                             " contact(s) that count for rank, " + synced + " synced bit(s)");
+        }
+
+        /// <summary>The pointer from a hand, and a selector changed from one origin to the other in place.</summary>
+        private static void Aims(List<string> problems)
+        {
+            var root = new GameObject("Selective Check") { hideFlags = HideFlags.HideAndDontSave };
+            try
+            {
+                foreach (var aim in new[] { AimFrom.RightHand, AimFrom.Head, AimFrom.LeftHand })
+                {
+                    var options = new SelectorOptions { Aim = aim, Sight = false, Latch = false, Gestures = false };
+                    Selector.Configure(root, options, null);
+                    var mount = root.transform.Find("Selector/Mount");
+                    var source = mount != null ? mount.GetComponent<VRCParentConstraint>().Sources[0].SourceTransform : null;
+                    var proxy = source != null ? source.GetComponentInParent<ModularAvatarBoneProxy>(true) : null;
+                    var want = aim == AimFrom.Head ? HumanBodyBones.Head : aim == AimFrom.LeftHand ? HumanBodyBones.LeftHand : HumanBodyBones.RightHand;
+                    if (proxy == null || proxy.boneReference != want)
+                        problems.Add("aiming from " + aim + ": the mount follows " + (proxy == null ? "nothing on a bone" : proxy.boneReference.ToString()));
+                    if (root.GetComponentsInChildren<ModularAvatarBoneProxy>(true).Length != 1)
+                        problems.Add("aiming from " + aim + ": the origin it had before was left behind");
+                    var grip = root.GetComponentInChildren<WirenookHandGrip>(true);
+                    if ((grip != null) != (aim != AimFrom.Head) || grip != null && grip.hand != want)
+                        problems.Add("aiming from " + aim + ": the hand grip is wrong");
+                }
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(root);
+            }
         }
 
         private static void Ray(VRCRaycast ray, int layers, SelectorOptions options, string label, List<string> problems)
