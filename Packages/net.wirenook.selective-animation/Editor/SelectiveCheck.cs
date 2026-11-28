@@ -46,7 +46,7 @@ namespace Wirenook.SelectiveAnimation.Editor
             SelectorWiring(SelectiveAnimationBuild.PointerPrefab, SelectiveAnimationBuild.PointerOnly(), 1, problems, text);
             var probe = SelectiveAnimationBuild.Full();
             probe.Paint = new ShapePaint();
-            SelectorWiring(SelectiveAnimationBuild.ProbePrefab, probe, 5, problems, text);
+            SelectorWiring(SelectiveAnimationBuild.ProbePrefab, probe, 7, problems, text);
             CircleWiring(SelectiveAnimationBuild.CirclePrefab, SelectiveAnimationBuild.SampleCircle, problems);
             CircleWiring(SelectiveAnimationBuild.ProbePrefab, SelectiveAnimationBuild.ProbeCircle, problems);
 
@@ -537,11 +537,11 @@ namespace Wirenook.SelectiveAnimation.Editor
                 rig.Set("IsLocal", false);
                 rig.Set(SelectiveAnimationBuild.ProbeShown, true);
                 rig.Run(0.2f);
-                Expect("a viewer nothing is true for", "Control");
+                Expect("a viewer nothing is true for", "Control", "Others");
 
                 rig.Set(seen, true);
                 rig.Run(0.2f);
-                Expect("a viewer who wears a probe", "Control", "Circle");
+                Expect("a viewer who wears a probe", "Control", "Circle", "Others");
 
                 rig.Set(SelectiveAnimationBuild.ProbeDriven, true);
                 rig.Set(names.Aim, true);
@@ -549,19 +549,40 @@ namespace Wirenook.SelectiveAnimation.Editor
                 rig.Set(names.MeRatio, 0.2f);
                 rig.Set(names.SightRatio, 1f);
                 rig.Run(0.2f);
-                Expect("the same viewer, pointed at, where the driver ran", "Control", "Circle", "Driver", "Pointed");
+                Expect("the same viewer, pointed at, where the driver ran", "Control", "Circle", "Driver", "Pointed", "Others");
 
                 rig.Set(names.Mark, true);
                 rig.Run(1f);
                 rig.Set(names.Mark, false);
                 rig.Set(names.MeHit, false);
                 rig.Run(1f);
-                Expect("the same viewer, marked and left", "Control", "Circle", "Driver", "Selected");
+                Expect("the same viewer, marked and left", "Control", "Circle", "Driver", "Selected", "Others");
+
+                rig.Set(SelectiveAnimationBuild.ProbeSynced, true);
+                rig.Run(0.2f);
+                Expect("the same viewer, the synced lamp on", "Control", "Circle", "Driver", "Selected", "Others", "Synced");
+                rig.Set(SelectiveAnimationBuild.ProbeSynced, false);
+
+                rig.Set("IsLocal", true);
+                rig.Set(seen, false);
+                rig.Set(names.Clear, true);
+                rig.Run(1f);
+                rig.Set(names.Clear, false);
+                rig.Run(1f);
+                Expect("the wearer's own client", "Control", "Driver");
 
                 rig.Set(SelectiveAnimationBuild.ProbeShown, false);
                 rig.Run(0.2f);
                 Expect("the lamps put away");
             }
+
+            // The experiment is the one place anything switches every renderer off, and only for others.
+            var controller = AssetDatabase.LoadAssetAtPath<UnityEditor.Animations.AnimatorController>(SelectiveAnimationBuild.ProbeController);
+            var strand = controller.layers.FirstOrDefault(layer => layer.name.StartsWith(SelectiveAnimationBuild.ExperimentLayerPrefix, System.StringComparison.Ordinal));
+            if (strand == null) problems.Add("probe: no experiment layer that strands the avatar");
+            else if (!strand.stateMachine.states.SelectMany(state => state.state.transitions).SelectMany(transition => transition.conditions)
+                         .Any(condition => condition.parameter == SelectiveAnimationBuild.ProbeStrand))
+                problems.Add("probe: the experiment does not follow " + SelectiveAnimationBuild.ProbeStrand);
         }
     }
 }

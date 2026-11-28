@@ -49,6 +49,24 @@ namespace Wirenook.SelectiveAnimation.Editor
         /// <summary>Bool, each client's own, set by a parameter driver there: did the driver run on this client?</summary>
         public const string ProbeDriven = "SelectiveProbe/Driven";
 
+        /// <summary>Synced bool of the probe that does nothing but light a lamp.</summary>
+        public const string ProbeSynced = "SelectiveProbe/Synced";
+
+        /// <summary>
+        /// Synced bool of the probe's experiment: every renderer the avatar
+        /// has is switched off for everyone but the wearer, the way that
+        /// can leave it unable to come back.
+        /// </summary>
+        public const string ProbeStrand = "SelectiveProbe/Strand";
+
+        /// <summary>
+        /// What the name of a layer starts with when it is there to find
+        /// out what VRChat does, and may do what no feature should: an
+        /// avatar's checks leave such a layer out of what they hold a build
+        /// to.
+        /// </summary>
+        public const string ExperimentLayerPrefix = "Experiment: ";
+
         /// <summary>
         /// The probe's lamps, left to right as the wearer faces: the bone
         /// that carries the lit ball, and its colour.
@@ -60,6 +78,8 @@ namespace Wirenook.SelectiveAnimation.Editor
             ("Selected", "glow-green"),
             ("Circle", "glow-magenta"),
             ("Driver", "glow-orange"),
+            ("Synced", "glow-warm"),
+            ("Others", "glow-lavender"),
         };
 
         private const float LampSpacing = 0.09f;
@@ -149,12 +169,29 @@ namespace Wirenook.SelectiveAnimation.Editor
         ///   green    for whoever is selected
         ///   magenta  for whoever is wearing a probe too
         ///   orange   where a parameter driver has run
+        ///   warm     for everyone, while the wearer has "Synced lamp" on:
+        ///            a synced bool by itself reaches other clients
+        ///   lavender for everyone but the wearer: IsLocal by itself is
+        ///            false on other clients and true on the wearer's
         ///
-        /// The wearer sees their own white and orange and never their own
-        /// cyan, green or magenta. What a friend sees answers, in order:
-        /// does the ray against PlayerLocal run on a viewer's client; does
-        /// the latch hold; do a local-only sender and an unsynced receiver
-        /// meet at the world's origin; do drivers run on a remote copy.
+        /// The wearer sees their own white, orange and yellow and never
+        /// their own cyan, green, magenta or violet. What a friend sees
+        /// answers, in order: does the ray against PlayerLocal run on a
+        /// viewer's client; does the latch hold; do a local-only sender and
+        /// an unsynced receiver meet at the world's origin; do drivers run
+        /// on a remote copy; do synced bools arrive; is IsLocal what it
+        /// should be.
+        ///
+        /// And one experiment, "Strand me": for everyone but the wearer it
+        /// switches off every renderer the avatar has, lamps and all, the
+        /// way hiding was first done. Switched on and off again while a
+        /// friend watches, it answers whether VRChat goes on running the
+        /// animator of an avatar that has nothing in view: if the avatar
+        /// comes back, it does; if it stays gone (until the friend hides
+        /// and shows the avatar, or the wearer changes into it again), it
+        /// does not, and anything that hides an avatar has to do it without
+        /// switching the last renderer off, as the invisible switch of
+        /// net.wirenook.adventure-tools does.
         /// </summary>
         private static void Probe()
         {
@@ -212,22 +249,35 @@ namespace Wirenook.SelectiveAnimation.Editor
                 // Peers, not members: the wearer's own lamp stays dark, so a lit one is the mechanism at work.
                 Lamp("Circle", circle.Peers);
                 Lamp("Driver", Audience.WhenTrue(ProbeDriven));
+                Lamp("Synced", Audience.WhenTrue(ProbeSynced));
+                Lamp("Others", Audience.Others);
 
                 // The driver under test: not local only, writing a parameter that is not synced.
                 var driving = shown.Layer(fx, "Probe Driver", null, null);
                 driving.For.Behaviour<VRCAvatarParameterDriver>(driver => Drive(driver, 1f));
                 driving.Rest.Behaviour<VRCAvatarParameterDriver>(driver => Drive(driver, 0f));
+
+                // The experiment: everything off for everyone else, by the renderers themselves.
+                var everything = FeaturePrefab.AvatarRenderers(root);
+                var everythingPath = FeaturePrefab.PathTo(root, everything.transform);
+                AnimationClip Switched(bool on) => fx.Clip("probe everything " + (on ? "on" : "off"),
+                    clip => clip.Constant(everythingPath, typeof(SkinnedMeshRenderer), "m_Enabled", on ? 1f : 0f));
+                Audience.WhenTrue(ProbeStrand).And(Audience.Others).Layer(fx, ExperimentLayerPrefix + "Strand", Switched(false), Switched(true));
                 fx.Save();
 
                 FeaturePrefab.Merge(root, fx.Controller);
                 FeaturePrefab.Parameters(root, selector.Parameters().Concat(circle.Parameters()).Concat(new[]
                 {
                     FeaturePrefab.SyncedBool(ProbeShown, defaultValue: true),
+                    FeaturePrefab.SyncedBool(ProbeSynced),
+                    FeaturePrefab.SyncedBool(ProbeStrand),
                     new ParameterConfig { nameOrPrefix = ProbeDriven, syncType = ParameterSyncType.NotSynced, localOnly = true },
                 }).ToArray());
                 FeaturePrefab.InstallMenu(root);
                 FeaturePrefab.MenuFolder(root, "Selective Probe", "info");
                 FeaturePrefab.MenuToggle(FeaturePrefab.Child(root, "Menu Lamps"), "Lamps", "info", ProbeShown);
+                FeaturePrefab.MenuToggle(FeaturePrefab.Child(root, "Menu Synced"), "Synced lamp", "ping", ProbeSynced);
+                FeaturePrefab.MenuToggle(FeaturePrefab.Child(root, "Menu Strand"), "Strand me", "unseen", ProbeStrand);
                 selector.AddMenu(root);
                 FeaturePrefab.Describe(root, "selective-probe", "Selective animation probe", "info", "selective animation", 5,
                     joinAvatarMesh: true);

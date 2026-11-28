@@ -25,7 +25,7 @@ friend watching and five lamps say which parts work.
 | `Wirenook Selective Animation` | Aim with your head, see a reticle, hold a button to mark whoever it is on, hold another to unmark, clear everyone. | 4 | 2 raycasts, 1 constraint; on PC 160 triangles and 4 bones for the reticle, joined to the avatar's mesh |
 | `Wirenook Selective Pointer` | The least there is: selected means pointed at, right now. What VRLabs' prefab does. | 1 | 1 raycast, 1 constraint |
 | `Wirenook Circle` | Membership of the circle named "Wirenook": true for viewers who carry it too. | 0 | 2 constraints, 1 contact |
-| `Wirenook Selective Probe` | The first and a circle, with five lamps over your head that show what each viewer's client worked out. | 5 | 2 raycasts, 3 constraints, 1 contact; 400 triangles, and on Android and iOS a material slot |
+| `Wirenook Selective Probe` | The first and a circle, with seven lamps over your head that show what each viewer's client worked out, and one experiment. | 7 | 2 raycasts, 3 constraints, 1 contact; 400 triangles, and on Android and iOS a material slot |
 
 Drag one onto an avatar; Modular Avatar wires up the menu, parameters and
 animator at build time. On their own the first three do nothing you can
@@ -218,7 +218,7 @@ that is where to look.
 
 `Wirenook Selective Probe` is the package's test rig, for the questions
 only a VRChat client can answer. Put it on an avatar a friend can also
-wear, and upload it. Five balls stand over your head, dark until lit,
+wear, and upload it. Seven balls stand over your head, dark until lit,
 and each is lit separately on each viewer's client. From the wearer's
 left to their right:
 
@@ -229,9 +229,23 @@ left to their right:
 | green | whoever is selected | The latch holds. Mark them, look away: it stays. Clear: it goes. |
 | magenta | whoever is wearing a probe too | A local-only sender and an unsynced receiver meet at the world's origin, at any distance. Dark for a friend in any other avatar. |
 | orange | wherever a parameter driver ran | Drivers run on a remote copy of an avatar for a parameter that is not synced. |
+| warm yellow | everyone, while you have "Synced lamp" on | A synced bool you set from the menu arrives on other clients, by itself. |
+| lavender | everyone but you | `IsLocal` is false on other clients' copies of you and true on yours. |
 
-You see your own white and orange and never your own cyan, green or
-magenta: that is by design, not a failure.
+You see your own white, orange and warm yellow and never your own cyan,
+green, magenta or lavender: that is by design, not a failure.
+
+**The experiment, "Strand me".** While it is on, every renderer of your
+avatar is switched off on everyone else's client, lamps and all, the way
+the first invisible switch of `net.wirenook.adventure-tools` hid people.
+It answers one question: does VRChat go on running the animator of
+somebody else's avatar when nothing of it is drawn? Switch it on, have
+your friend look straight at where you stand, switch it off. If you come
+back for them, it does. If you stay gone (until they hide and show your
+avatar, or you change into it again), it does not, and anything that
+hides an avatar has to leave a renderer on to come back: which is how
+the invisible switch now works. A build's checks leave this layer
+alone, by its name (`Experiment: `).
 
 Two minutes, with one friend:
 
@@ -244,7 +258,9 @@ Two minutes, with one friend:
    left fist) for an orange disc, or Clear all: green goes.
 4. Have them wear the same avatar. Both of you should see magenta on
    the other, across the room and across the world.
-5. Ask whether they see orange.
+5. Ask whether they see orange, and lavender.
+6. Switch on "Synced lamp": they should see warm yellow come on.
+7. Strand me, on and off, while they look at you (above).
 
 If cyan fails, nothing with a pointer works and the package is back to
 contacts and Final IK. If magenta fails, circles need another way to
