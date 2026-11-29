@@ -1,7 +1,7 @@
 {
   "name": "net.wirenook.selective-animation",
   "displayName": "Wirenook Selective Animation",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "unity": "2022.3",
   "description": "Things an avatar does for only some of the people looking at it: whoever its wearer points at and marks, or whoever carries the same circle. One raycast where VRLabs' Selective Animation needed Final IK, with a reticle, a latch and a probe to test it with.",
   "author": {
@@ -13,7 +13,7 @@
   "vpmDependencies": {
     "com.vrchat.avatars": "^3.10.6",
     "nadena.dev.modular-avatar": "^1.18.7",
-    "net.wirenook.assets": "^0.2.4"
+    "net.wirenook.assets": "^0.2.5"
   },
   "url": "https://github.com/CassidyPrather/selective-animation",
   "documentationUrl": "https://github.com/CassidyPrather/selective-animation#readme",

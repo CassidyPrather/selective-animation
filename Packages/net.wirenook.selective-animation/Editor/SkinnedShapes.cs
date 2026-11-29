@@ -98,6 +98,25 @@ namespace Wirenook.SelectiveAnimation.Editor
             return this;
         }
 
+        /// <summary>A straight bar in the bone's XY plane, from one point to another, seen from both sides.</summary>
+        public SkinnedShapes Bar(Transform bone, string swatch, Vector2 from, Vector2 to, float width)
+        {
+            var owner = Bone(bone);
+            var colour = _paint.Colour(swatch);
+            var along = (to - from).normalized;
+            var side = new Vector2(-along.y, along.x) * (width * 0.5f);
+            var corners = new[] { from + side, from - side, to - side, to + side };
+            foreach (var facing in new[] { Vector3.forward, Vector3.back })
+            {
+                var first = _positions.Count;
+                foreach (var corner in corners) Vertex(owner, colour, new Vector3(corner.x, corner.y, 0f), facing);
+                Triangle(first, first + 1, first + 2);
+                Triangle(first, first + 2, first + 3);
+            }
+
+            return this;
+        }
+
         /// <summary>A faceted ball about the bone.</summary>
         public SkinnedShapes Ball(Transform bone, string swatch, float radius, int rings = 5, int segments = 8)
         {
