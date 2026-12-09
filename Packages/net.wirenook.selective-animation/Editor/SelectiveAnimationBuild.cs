@@ -124,7 +124,7 @@ namespace Wirenook.SelectiveAnimation.Editor
                 FeaturePrefab.Merge(root, fx.Controller);
                 FeaturePrefab.Parameters(root, selector.Parameters().ToArray());
                 FeaturePrefab.InstallMenu(root);
-                FeaturePrefab.MenuFolder(root, "Select", "target");
+                FeaturePrefab.MenuFolder(root, "Select", "choose");
                 selector.AddMenu(root);
                 FeaturePrefab.Describe(root, "selective-animation", "Selective animation", "target", "selective animation", 5,
                     joinAvatarMesh: true);
@@ -144,7 +144,7 @@ namespace Wirenook.SelectiveAnimation.Editor
                 FeaturePrefab.Parameters(root, selector.Parameters().ToArray());
                 FeaturePrefab.InstallMenu(root);
                 // One control, so no folder: the toggle is the menu item.
-                FeaturePrefab.MenuToggle(root, "Point", "target", selector.Names.Aim);
+                FeaturePrefab.MenuToggle(root, "Point", "aim", selector.Names.Aim);
                 FeaturePrefab.Describe(root, "selective-pointer", "Selective pointer", "target", "selective animation", 5);
             });
         }
@@ -274,10 +274,10 @@ namespace Wirenook.SelectiveAnimation.Editor
                     new ParameterConfig { nameOrPrefix = ProbeDriven, syncType = ParameterSyncType.NotSynced, localOnly = true },
                 }).ToArray());
                 FeaturePrefab.InstallMenu(root);
-                FeaturePrefab.MenuFolder(root, "Selective Probe", "info");
-                FeaturePrefab.MenuToggle(FeaturePrefab.Child(root, "Menu Lamps"), "Lamps", "info", ProbeShown);
-                FeaturePrefab.MenuToggle(FeaturePrefab.Child(root, "Menu Synced"), "Synced lamp", "ping", ProbeSynced);
-                FeaturePrefab.MenuToggle(FeaturePrefab.Child(root, "Menu Strand"), "Strand me", "unseen", ProbeStrand);
+                FeaturePrefab.MenuFolder(root, "Selective Probe", "probe");
+                FeaturePrefab.MenuToggle(FeaturePrefab.Child(root, "Menu Lamps"), "Lamps", "lamps", ProbeShown);
+                FeaturePrefab.MenuToggle(FeaturePrefab.Child(root, "Menu Synced"), "Synced lamp", "lamp-synced", ProbeSynced);
+                FeaturePrefab.MenuToggle(FeaturePrefab.Child(root, "Menu Strand"), "Strand me", "strand", ProbeStrand);
                 selector.AddMenu(root);
                 FeaturePrefab.Describe(root, "selective-probe", "Selective animation probe", "info", "selective animation", 5,
                     joinAvatarMesh: true);

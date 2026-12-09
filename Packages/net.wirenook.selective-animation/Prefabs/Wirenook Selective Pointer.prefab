@@ -182,7 +182,7 @@ MonoBehaviour:
     MinimumVersion: 1.18.0
   Control:
     name: Point
-    icon: {fileID: 2800000, guid: 68453d02193598b4cac18c7248d1b498, type: 3}
+    icon: {fileID: 2800000, guid: 0b1ad2227a3d5364f8188305faad5803, type: 3}
     type: 102
     parameter:
       name: SelectiveAnimation/Aim

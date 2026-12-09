@@ -229,7 +229,7 @@ MonoBehaviour:
     MinimumVersion: 1.18.0
   Control:
     name: Unmark (hold)
-    icon: {fileID: 2800000, guid: 3f9cc16717afd6646af1805a206a85f2, type: 3}
+    icon: {fileID: 2800000, guid: 029884b30dbafc64e83126b02f7e5540, type: 3}
     type: 101
     parameter:
       name: SelectiveAnimation/Unmark
@@ -837,7 +837,7 @@ MonoBehaviour:
     MinimumVersion: 1.18.0
   Control:
     name: Clear all
-    icon: {fileID: 2800000, guid: 4c945459a12fd1748a255a0d0fec315d, type: 3}
+    icon: {fileID: 2800000, guid: bb0444d643c71024281764db8355184e, type: 3}
     type: 101
     parameter:
       name: SelectiveAnimation/ClearAsk
@@ -1025,7 +1025,7 @@ MonoBehaviour:
     MinimumVersion: 1.18.0
   Control:
     name: Fists as buttons
-    icon: {fileID: 2800000, guid: 8496e0b5b2788e147939a38dcf8a3bcd, type: 3}
+    icon: {fileID: 2800000, guid: c789e7d0f18df04438b948011350f757, type: 3}
     type: 102
     parameter:
       name: SelectiveAnimation/Hands
@@ -1121,7 +1121,7 @@ MonoBehaviour:
     MinimumVersion: 1.18.0
   Control:
     name: Aim
-    icon: {fileID: 2800000, guid: 68453d02193598b4cac18c7248d1b498, type: 3}
+    icon: {fileID: 2800000, guid: 0b1ad2227a3d5364f8188305faad5803, type: 3}
     type: 102
     parameter:
       name: SelectiveAnimation/Aim
@@ -1186,7 +1186,7 @@ MonoBehaviour:
     MinimumVersion: 1.18.0
   Control:
     name: Mark (hold)
-    icon: {fileID: 2800000, guid: e263a5d5289c1ab4aa8bdbe3552e35a6, type: 3}
+    icon: {fileID: 2800000, guid: cd903e9a1022f7441a95ce1d55b3412e, type: 3}
     type: 101
     parameter:
       name: SelectiveAnimation/Mark
@@ -1509,7 +1509,7 @@ MonoBehaviour:
     MinimumVersion: 1.18.0
   Control:
     name: Select
-    icon: {fileID: 2800000, guid: 68453d02193598b4cac18c7248d1b498, type: 3}
+    icon: {fileID: 2800000, guid: e43c69f79f17601419291bea450e8b21, type: 3}
     type: 103
     parameter:
       name: 

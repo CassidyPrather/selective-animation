@@ -632,18 +632,18 @@ namespace Wirenook.SelectiveAnimation.Editor
         {
             var names = Names;
             if (string.IsNullOrEmpty(Options.AimParameter))
-                FeaturePrefab.MenuToggle(FeaturePrefab.Child(folder, "Menu Aim"), "Aim", "target", names.Aim);
+                FeaturePrefab.MenuToggle(FeaturePrefab.Child(folder, "Menu Aim"), "Aim", "aim", names.Aim);
             if (!Options.Latch) return;
 
             // Held: a mark takes as long as the pointer has to rest on someone.
-            FeaturePrefab.MenuButton(FeaturePrefab.Child(folder, "Menu Mark"), "Mark (hold)", "ping", names.Mark);
-            FeaturePrefab.MenuButton(FeaturePrefab.Child(folder, "Menu Unmark"), "Unmark (hold)", "back", names.Unmark);
+            FeaturePrefab.MenuButton(FeaturePrefab.Child(folder, "Menu Mark"), "Mark (hold)", "mark", names.Mark);
+            FeaturePrefab.MenuButton(FeaturePrefab.Child(folder, "Menu Unmark"), "Unmark (hold)", "unmark", names.Unmark);
             Local(FeaturePrefab.Child(folder, "Menu Clear"), saved: false,
-                holder => FeaturePrefab.MenuButton(holder, "Clear all", "reset", names.ClearAsk));
+                holder => FeaturePrefab.MenuButton(holder, "Clear all", "clear-all", names.ClearAsk));
             if (Options.Gestures)
             {
                 Local(FeaturePrefab.Child(folder, "Menu Hands"), saved: true,
-                    holder => FeaturePrefab.MenuToggle(holder, "Fists as buttons", "gestures", names.Hands));
+                    holder => FeaturePrefab.MenuToggle(holder, "Fists as buttons", "fists", names.Hands));
             }
         }
 

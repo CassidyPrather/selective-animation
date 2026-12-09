@@ -341,7 +341,7 @@ MonoBehaviour:
     MinimumVersion: 1.18.0
   Control:
     name: Lamps
-    icon: {fileID: 2800000, guid: bb170734e9ffccb46b2fed9778a569cb, type: 3}
+    icon: {fileID: 2800000, guid: f6031e8def8281d4cac679b343039fe7, type: 3}
     type: 102
     parameter:
       name: SelectiveProbe/Shown
@@ -406,7 +406,7 @@ MonoBehaviour:
     MinimumVersion: 1.18.0
   Control:
     name: Fists as buttons
-    icon: {fileID: 2800000, guid: 8496e0b5b2788e147939a38dcf8a3bcd, type: 3}
+    icon: {fileID: 2800000, guid: c789e7d0f18df04438b948011350f757, type: 3}
     type: 102
     parameter:
       name: SelectiveAnimation/Hands
@@ -860,7 +860,7 @@ MonoBehaviour:
     MinimumVersion: 1.18.0
   Control:
     name: Mark (hold)
-    icon: {fileID: 2800000, guid: e263a5d5289c1ab4aa8bdbe3552e35a6, type: 3}
+    icon: {fileID: 2800000, guid: cd903e9a1022f7441a95ce1d55b3412e, type: 3}
     type: 101
     parameter:
       name: SelectiveAnimation/Mark
@@ -925,7 +925,7 @@ MonoBehaviour:
     MinimumVersion: 1.18.0
   Control:
     name: Aim
-    icon: {fileID: 2800000, guid: 68453d02193598b4cac18c7248d1b498, type: 3}
+    icon: {fileID: 2800000, guid: 0b1ad2227a3d5364f8188305faad5803, type: 3}
     type: 102
     parameter:
       name: SelectiveAnimation/Aim
@@ -1659,7 +1659,7 @@ MonoBehaviour:
     MinimumVersion: 1.18.0
   Control:
     name: Unmark (hold)
-    icon: {fileID: 2800000, guid: 3f9cc16717afd6646af1805a206a85f2, type: 3}
+    icon: {fileID: 2800000, guid: 029884b30dbafc64e83126b02f7e5540, type: 3}
     type: 101
     parameter:
       name: SelectiveAnimation/Unmark
@@ -1973,7 +1973,7 @@ MonoBehaviour:
     MinimumVersion: 1.18.0
   Control:
     name: Clear all
-    icon: {fileID: 2800000, guid: 4c945459a12fd1748a255a0d0fec315d, type: 3}
+    icon: {fileID: 2800000, guid: bb0444d643c71024281764db8355184e, type: 3}
     type: 101
     parameter:
       name: SelectiveAnimation/ClearAsk
@@ -2069,7 +2069,7 @@ MonoBehaviour:
     MinimumVersion: 1.18.0
   Control:
     name: Synced lamp
-    icon: {fileID: 2800000, guid: e263a5d5289c1ab4aa8bdbe3552e35a6, type: 3}
+    icon: {fileID: 2800000, guid: 1acd0d9923c096642ac7a5ab6e40de74, type: 3}
     type: 102
     parameter:
       name: SelectiveProbe/Synced
@@ -2482,7 +2482,7 @@ MonoBehaviour:
     MinimumVersion: 1.18.0
   Control:
     name: Selective Probe
-    icon: {fileID: 2800000, guid: bb170734e9ffccb46b2fed9778a569cb, type: 3}
+    icon: {fileID: 2800000, guid: bb9a116992f11ac479962c9ac7e49b87, type: 3}
     type: 103
     parameter:
       name: 
@@ -2857,7 +2857,7 @@ MonoBehaviour:
     MinimumVersion: 1.18.0
   Control:
     name: Strand me
-    icon: {fileID: 2800000, guid: 5399a68ec71bc804b80df50ce3f72a33, type: 3}
+    icon: {fileID: 2800000, guid: 4b763618013bf4541ab0b1f850fb389c, type: 3}
     type: 102
     parameter:
       name: SelectiveProbe/Strand
