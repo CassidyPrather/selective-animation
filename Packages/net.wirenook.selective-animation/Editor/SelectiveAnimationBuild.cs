@@ -279,7 +279,8 @@ namespace Wirenook.SelectiveAnimation.Editor
                 FeaturePrefab.MenuToggle(FeaturePrefab.Child(root, "Menu Synced"), "Synced lamp", "lamp-synced", ProbeSynced);
                 FeaturePrefab.MenuToggle(FeaturePrefab.Child(root, "Menu Strand"), "Strand me", "strand", ProbeStrand);
                 selector.AddMenu(root);
-                FeaturePrefab.Describe(root, "selective-probe", "Selective animation probe", "info", "selective animation", 5,
+                // Its menu folder's icon, which also stands for it on an avatar's picture.
+                FeaturePrefab.Describe(root, "selective-probe", "Selective animation probe", "probe", "selective animation", 5,
                     joinAvatarMesh: true);
             });
         }

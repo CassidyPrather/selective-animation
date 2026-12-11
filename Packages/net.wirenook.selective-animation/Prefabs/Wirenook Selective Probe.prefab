@@ -2512,8 +2512,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: selective-probe
   label: Selective animation probe
-  icon: {fileID: 2800000, guid: bb170734e9ffccb46b2fed9778a569cb, type: 3}
-  summaryIcon: {fileID: 2800000, guid: bb170734e9ffccb46b2fed9778a569cb, type: 3}
+  icon: {fileID: 2800000, guid: bb9a116992f11ac479962c9ac7e49b87, type: 3}
+  summaryIcon: {fileID: 2800000, guid: bb9a116992f11ac479962c9ac7e49b87, type: 3}
   tag: selective animation
   tagPriority: 5
   joinAvatarMesh: 1
